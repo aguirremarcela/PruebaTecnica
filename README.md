@@ -70,7 +70,7 @@ src/main/resources/
 
 ## 🖼️ Capturas
 
-![img.png](img.png)
+![Listado de productos](docs/listProducts.png)
 
 ## 👤 Autor
 
