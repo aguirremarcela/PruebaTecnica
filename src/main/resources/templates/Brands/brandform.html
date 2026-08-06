@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html lang="es" >
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ferretería · Marca</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div th:replace="~{Fragments/topbar :: topbar('brands')}"></div>
+
+<main>
+    <div class="toolbar">
+        <h2 class="page-title" th:text="${title != null ? title : 'Nueva marca'}">Nueva marca</h2>
+    </div>
+
+    <div class="form-panel">
+        <p class="form-intro">Completá los datos de la marca. Los campos marcados con <strong>*</strong> son obligatorios.</p>
+
+        <div class="required-note" role="alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <span>Todos los campos de este formulario son requeridos. Revisá que estén completos antes de guardar.</span>
+        </div>
+
+        <div class="required-note" role="alert" th:if="${error}" style="border-color:var(--danger); background:#FBEAE7; color:var(--danger-dark);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <span th:text="${error}">Mensaje de error del servidor.</span>
+        </div>
+
+        <form id="brand-form" th:action="@{/brands/create}" th:object="${brand}" method="post" novalidate>
+
+            <input type="hidden" th:field="*{id}">
+
+            <div class="field">
+                <label for="name">Nombre<span class="req-mark">*</span></label>
+                <input type="text" id="name" placeholder="Ej: Stanley" required th:field="*{name}">
+            </div>
+
+            <div class="field">
+                <label for="description">Descripción<span class="req-mark">*</span></label>
+                <textarea id="description" placeholder="Breve descripción de la marca" required th:field="*{description}"></textarea>
+            </div>
+
+            <div class="form-actions">
+                <a th:href="@{/brands}" class="btn btn-secondary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                    Volver
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 6 9 17l-5-5"/>
+                    </svg>
+                    Guardar marca
+                </button>
+            </div>
+
+        </form>
+    </div>
+</main>
+
+<script>
+    const form = document.getElementById('brand-form');
+    const aviso = document.querySelector('.required-note');
+
+    form.addEventListener('submit', function (e) {
+        if (!form.checkValidity()) {
+            e.preventDefault();
+            aviso.style.borderColor = 'var(--danger)';
+            aviso.style.background = '#FBEAE7';
+            aviso.style.color = 'var(--danger-dark)';
+            form.reportValidity();
+        }
+    });
+</script>
+
+</body>
+</html>

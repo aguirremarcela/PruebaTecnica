@@ -1,0 +1,603 @@
+﻿/* =========================================================
+   Ferretería · Sistema de Gestión
+   Hoja de estilos compartida (list.html + form.html)
+   ========================================================= */
+
+:root{
+    --steel-900:#22272B;
+    --steel-700:#3B4249;
+    --steel-500:#6B747C;
+    --steel-200:#DCD9D2;
+    --paper:#F6F3EE;
+    --panel:#FFFFFF;
+    --safety:#E8720C;
+    --safety-dark:#C55E08;
+    --danger:#C0392B;
+    --danger-dark:#A32E20;
+    --line:#E3DFD6;
+    --radius:6px;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+    margin:0;
+    background:var(--paper);
+    color:var(--steel-900);
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing:antialiased;
+}
+
+/* ===== Encabezado ===== */
+header.site-header{
+    background:var(--steel-900);
+    color:var(--paper);
+    padding:22px clamp(16px,4vw,48px) 20px;
+}
+
+.brand{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    flex-wrap:wrap;
+}
+
+.brand-mark{
+    width:34px;
+    height:34px;
+    flex:0 0 auto;
+    display:grid;
+    place-items:center;
+    background:var(--safety);
+    border-radius:4px;
+}
+.brand-mark svg{ width:20px; height:20px; }
+
+h1.brand-title{
+    margin:0;
+    font-family:"Arial Narrow", "Oswald", Arial, sans-serif;
+    font-weight:700;
+    font-size:clamp(24px,4vw,30px);
+    letter-spacing:.06em;
+    text-transform:uppercase;
+}
+
+.brand-sub{
+    margin:2px 0 0;
+    font-size:13px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--steel-200);
+}
+
+a.brand-link{
+    text-decoration:none;
+    color:inherit;
+    display:inline-flex;
+}
+a.brand-link:hover .brand-mark{ background:#fff; }
+a.brand-link:focus-visible{
+    outline:2px solid var(--safety);
+    outline-offset:4px;
+    border-radius:4px;
+}
+
+/* franja de seguridad (elemento distintivo) */
+.hazard-strip{
+    height:8px;
+    background:repeating-linear-gradient(
+            135deg,
+            var(--safety) 0 18px,
+            var(--steel-900) 18px 36px
+    );
+}
+
+/* ===== Navegación de secciones ===== */
+nav.site-nav{
+    background:var(--steel-700);
+    padding:0 clamp(16px,4vw,48px);
+    overflow-x:auto;
+}
+
+nav.site-nav ul{
+    list-style:none;
+    display:flex;
+    gap:4px;
+    margin:0;
+    padding:0;
+    max-width:1180px;
+    margin:0 auto;
+}
+
+nav.site-nav a{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:13px 18px 11px;
+    color:var(--steel-200);
+    text-decoration:none;
+    font-family:"Arial Narrow","Oswald",Arial,sans-serif;
+    font-size:13.5px;
+    font-weight:700;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    white-space:nowrap;
+    border-bottom:3px solid transparent;
+    transition:color .15s ease, border-color .15s ease, background-color .15s ease;
+}
+
+nav.site-nav a svg{
+    width:15px;
+    height:15px;
+    flex:0 0 auto;
+}
+
+nav.site-nav a:hover{
+    color:#fff;
+    background:rgba(255,255,255,.05);
+}
+
+nav.site-nav a:focus-visible{
+    outline:2px solid var(--safety);
+    outline-offset:-2px;
+}
+
+nav.site-nav a.active{
+    color:#fff;
+    border-bottom-color:var(--safety);
+}
+
+/* ===== Contenido principal ===== */
+main{
+    max-width:1180px;
+    margin:0 auto;
+    padding:clamp(20px,4vw,40px) clamp(16px,4vw,48px) 64px;
+}
+
+.toolbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+h2.page-title{
+    margin:0;
+    font-family:"Arial Narrow","Oswald",Arial,sans-serif;
+    font-weight:700;
+    font-size:clamp(20px,3vw,26px);
+    letter-spacing:.03em;
+    text-transform:uppercase;
+    color:var(--steel-900);
+    border-left:5px solid var(--safety);
+    padding-left:12px;
+}
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    border:none;
+    border-radius:var(--radius);
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:.02em;
+    cursor:pointer;
+    font-family:inherit;
+    transition:background-color .15s ease, transform .1s ease, border-color .15s ease;
+}
+.btn:active{ transform:translateY(1px); }
+.btn svg{ width:16px; height:16px; flex:0 0 auto; }
+
+.btn-primary{
+    background:var(--safety);
+    color:#fff;
+    padding:11px 20px;
+}
+.btn-primary:hover{ background:var(--safety-dark); }
+.btn-primary:focus-visible{
+    outline:3px solid var(--steel-900);
+    outline-offset:2px;
+}
+
+.btn-secondary{
+    background:var(--panel);
+    color:var(--steel-700);
+    border:1px solid var(--line);
+    padding:10px 19px;
+}
+.btn-secondary:hover{ background:#EEECE6; border-color:var(--steel-500); }
+.btn-secondary:focus-visible{
+    outline:3px solid var(--steel-700);
+    outline-offset:2px;
+}
+
+/* ===== Panel / tabla ===== */
+.panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:0 1px 2px rgba(34,39,43,.05);
+}
+.panel-vacio{
+    padding: 40px;
+    text-align: center;
+}
+.table-scroll{
+    width:100%;
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:760px;
+}
+
+thead th{
+    text-align:left;
+    font-family:"Arial Narrow","Oswald",Arial,sans-serif;
+    font-size:12.5px;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--steel-200);
+    background:var(--steel-700);
+    padding:13px 16px;
+    white-space:nowrap;
+}
+
+thead th:first-child{ border-top-left-radius:0; }
+
+tbody td{
+    padding:14px 16px;
+    font-size:14.5px;
+    border-bottom:1px solid var(--line);
+    vertical-align:middle;
+}
+
+tbody tr:last-child td{ border-bottom:none; }
+tbody tr:nth-child(even){ background:#FBFAF8; }
+tbody tr:hover{ background:#FDF2E7; }
+
+/* Todas las celdas comparten la clase .cell; el estilo particular de
+   cada columna se maneja acá según su posición (nth-child), no con
+   una clase distinta por columna. */
+
+/* ===== Tabla de PRODUCTOS (7 columnas) ===== */
+
+/* Columna 1: ID */
+table.table-products tbody tr td.cell:nth-child(1){
+    font-family:"Consolas","Courier New",monospace;
+    color:var(--steel-500);
+    font-size:13px;
+}
+
+/* Columna 2: Nombre */
+table.table-products tbody tr td.cell:nth-child(2){
+    font-weight:600;
+    color:var(--steel-900);
+}
+
+/* Columna 3: Categoría */
+.badge-cat{
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:999px;
+    background:#EDEAE3;
+    color:var(--steel-700);
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.02em;
+    white-space:nowrap;
+}
+
+/* Columna 4: Precio */
+table.table-products tbody tr td.cell:nth-child(4){
+    font-family:"Consolas","Courier New",monospace;
+    font-weight:700;
+    color:var(--steel-900);
+}
+
+/* Columna 5: Stock */
+.stock-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:"Consolas","Courier New",monospace;
+    font-weight:700;
+    font-size:13.5px;
+}
+.stock-dot{
+    width:8px; height:8px; border-radius:50%;
+    background:#3B8A4E;
+    flex:0 0 auto;
+}
+.stock-pill.low .stock-dot{ background:var(--danger); }
+.stock-pill.low{ color:var(--danger-dark); }
+
+/* Columna 6: Descripción */
+table.table-products tbody tr td.cell:nth-child(6){
+    color:var(--steel-500);
+    max-width:260px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+/* Columna 7: Acciones */
+table.table-products tbody tr td.cell:nth-child(7){ white-space:nowrap; }
+
+/* ===== Tabla SIMPLE: Marcas / Categorías (4 columnas) =====
+   Columnas: 1 ID | 2 Nombre | 3 Descripción | 4 Acciones */
+
+table.table-simple tbody tr td.cell:nth-child(1){
+    font-family:"Consolas","Courier New",monospace;
+    color:var(--steel-500);
+    font-size:13px;
+}
+
+table.table-simple tbody tr td.cell:nth-child(2){
+    font-weight:600;
+    color:var(--steel-900);
+}
+
+table.table-simple tbody tr td.cell:nth-child(3){
+    color:var(--steel-500);
+    max-width:420px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+table.table-simple tbody tr td.cell:nth-child(4){ white-space:nowrap; }
+
+/* ===== Estado vacío (sin productos / sin marcas / sin categorías) ===== */
+.panel-vacio{
+    padding:48px 24px;
+    text-align:center;
+    color:var(--steel-500);
+    font-size:14.5px;
+}
+
+.panel-vacio svg{
+    width:34px;
+    height:34px;
+    color:var(--steel-200);
+    margin-bottom:10px;
+}
+
+.panel-vacio strong{
+    display:block;
+    font-family:"Arial Narrow","Oswald",Arial,sans-serif;
+    font-size:15px;
+    letter-spacing:.03em;
+    text-transform:uppercase;
+    color:var(--steel-700);
+    margin-bottom:4px;
+}
+
+.icon-btn{
+    display:inline-grid;
+    place-items:center;
+    width:32px;
+    height:32px;
+    border-radius:5px;
+    border:1px solid var(--line);
+    background:var(--panel);
+    cursor:pointer;
+    margin-right:6px;
+    transition:background-color .15s ease, border-color .15s ease;
+}
+.icon-btn svg{ width:15px; height:15px; }
+
+.icon-btn.edit{ color:var(--steel-700); }
+.icon-btn.edit:hover{ background:#EEF1F3; border-color:var(--steel-500); }
+.icon-btn.edit:focus-visible{ outline:2px solid var(--steel-700); outline-offset:2px; }
+
+.icon-btn.delete{ color:var(--danger); }
+.icon-btn.delete:hover{ background:#FBEAE7; border-color:var(--danger); }
+.icon-btn.delete:focus-visible{ outline:2px solid var(--danger); outline-offset:2px; }
+
+/* ===== Responsive: tabla en formato de tarjetas ===== */
+@media (max-width:680px){
+    .table-scroll{ overflow-x:visible; }
+    table{ min-width:0; }
+    thead{ display:none; }
+    tbody, tr, td{ display:block; width:100%; }
+    tbody tr{
+        border:1px solid var(--line);
+        border-radius:var(--radius);
+        margin-bottom:12px;
+        padding:6px 4px;
+        background:var(--panel) !important;
+    }
+    tbody td{
+        border-bottom:none;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:12px;
+        padding:8px 12px;
+        text-align:right;
+    }
+    tbody td::before{
+        content:attr(data-label);
+        font-family:"Arial Narrow","Oswald",Arial,sans-serif;
+        font-size:11px;
+        letter-spacing:.08em;
+        text-transform:uppercase;
+        color:var(--steel-500);
+        text-align:left;
+        font-weight:700;
+    }
+
+    /* excepciones tabla de productos (7 columnas) */
+    table.table-products td.cell:nth-child(6){
+        max-width:none;
+        white-space:normal;
+        text-align:right;
+    }
+    table.table-products td.cell:nth-child(7){
+        justify-content:flex-end;
+    }
+    table.table-products td.cell:nth-child(7)::before{ content:none; }
+
+    /* excepciones tabla simple: marcas/categorías (4 columnas) */
+    table.table-simple td.cell:nth-child(3){
+        max-width:none;
+        white-space:normal;
+        text-align:right;
+    }
+    table.table-simple td.cell:nth-child(4){
+        justify-content:flex-end;
+    }
+    table.table-simple td.cell:nth-child(4)::before{ content:none; }
+}
+
+
+/* =========================================================
+   Formulario (form.html)
+   ========================================================= */
+
+.form-panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:0 1px 2px rgba(34,39,43,.05);
+    padding:clamp(20px,4vw,36px);
+    max-width:640px;
+    margin:0 auto;
+}
+
+.form-intro{
+    margin:0 0 24px;
+    color:var(--steel-500);
+    font-size:14px;
+    line-height:1.5;
+}
+
+.required-note{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    background:#FDF2E7;
+    border:1px solid #F3D3AE;
+    border-left:4px solid var(--safety);
+    border-radius:var(--radius);
+    padding:12px 14px;
+    margin:0 0 26px;
+    font-size:13.5px;
+    color:var(--safety-dark);
+    line-height:1.5;
+}
+.required-note svg{
+    width:18px;
+    height:18px;
+    flex:0 0 auto;
+    margin-top:1px;
+}
+
+.field{
+    margin-bottom:20px;
+}
+
+.field label{
+    display:block;
+    font-family:"Arial Narrow","Oswald",Arial,sans-serif;
+    font-size:12.5px;
+    letter-spacing:.07em;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--steel-700);
+    margin-bottom:7px;
+}
+
+.field label .req-mark{
+    color:var(--safety);
+    margin-left:3px;
+}
+
+.field input,
+.field select,
+.field textarea{
+    width:100%;
+    font-family:inherit;
+    font-size:14.5px;
+    color:var(--steel-900);
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:11px 13px;
+    transition:border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+
+.field input::placeholder,
+.field textarea::placeholder{
+    color:#A9A297;
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover{
+    border-color:var(--steel-500);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus{
+    outline:none;
+    border-color:var(--safety);
+    background:var(--panel);
+    box-shadow:0 0 0 3px rgba(232,114,12,.16);
+}
+
+.field textarea{
+    resize:vertical;
+    min-height:96px;
+    line-height:1.5;
+}
+
+.field select{
+    appearance:none;
+    -webkit-appearance:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B747C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+    background-repeat:no-repeat;
+    background-position:right 12px center;
+    background-size:16px;
+    padding-right:38px;
+}
+
+.field-hint{
+    margin:6px 0 0;
+    font-size:12.5px;
+    color:var(--steel-500);
+}
+
+.field-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+@media (max-width:520px){
+    .field-row{ grid-template-columns:1fr; }
+}
+
+.form-actions{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:8px;
+    padding-top:22px;
+    border-top:1px solid var(--line);
+}
+
+.form-actions .btn{
+    padding:12px 22px;
+}

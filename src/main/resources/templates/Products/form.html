@@ -1,0 +1,125 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ferretería · Nuevo producto</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div th:replace="~{Fragments/topbar :: topbar('products')}"></div>
+
+<div class="hazard-strip" aria-hidden="true"></div>
+
+<main>
+    <div class="toolbar">
+        <h2 class="page-title" id="form-title" th:text="${title}"></h2>
+    </div>
+
+    <div class="form-panel">
+        <p class="form-intro">Completá los datos del producto para agregarlo al inventario. Los campos marcados con <strong>*</strong> son obligatorios.</p>
+
+        <div class="required-note" role="alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <span>Todos los campos de este formulario son requeridos. Revisá que estén completos antes de guardar.</span>
+        </div>
+        <div class="required-note" role="alert" th:if="${error}" style="border-color:var(--danger); background:#FBEAE7; color:var(--danger-dark);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <span th:text="${error}">Mensaje de error del servidor.</span>
+        </div>
+
+
+        <form id="producto-form" th:action="@{/products/create}" th:object="${product}" method="post" novalidate>
+            <input type="hidden" th:field="*{id}">
+            <div class="field">
+                <label for="name">Nombre<span class="req-mark">*</span></label>
+                <input type="text" id="name" name="name" placeholder="Ej: Martillo de uña 16 oz" required th:field="*{name}">
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label for="idBrand">Marca<span class="req-mark">*</span></label>
+                    <select id="idBrand" th:field="*{idBrand}" required>
+                        <option value="">Seleccione una marca</option>
+                        <option th:each="brand : ${brands}"
+                                th:value="${brand.id}"
+                                th:text="${brand.name}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="idCategory">Categoría<span class="req-mark">*</span></label>
+                    <select id="idCategory" th:field="*{idCategory}" required>
+                        <option value="">Seleccione una categoría</option>
+                        <option th:each="category : ${categories}"
+                                th:value="${category.id}"
+                                th:text="${category.name}">
+                        </option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="price">Precio<span class="req-mark">*</span></label>
+                    <input type="number" id="price" name="price" placeholder="Ej: 4500" min="0.01" step="0.01" required th:field="*{price}">
+                </div>
+
+            </div>
+
+            <div class="field">
+                <label for="stock">Stock<span class="req-mark">*</span></label>
+                <input type="number" id="stock" name="stock" placeholder="Ej: 25" min="0" step="1" required th:field="*{stock}">
+                <p class="field-hint">Cantidad de unidades disponibles en depósito.</p>
+            </div>
+
+            <div class="field">
+                <label for="description">Descripción<span class="req-mark">*</span></label>
+                <textarea id="description" name="description" placeholder="Detalle breve del producto: material, medidas, presentación, etc." required th:field="*{description}"></textarea>
+            </div>
+
+            <div class="form-actions">
+                <a th:href="@{/products}" class="btn btn-secondary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                    Volver
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 6 9 17l-5-5"/>
+                    </svg>
+                    Guardar producto
+                </button>
+            </div>
+
+        </form>
+    </div>
+</main>
+
+<script>
+    // Validación básica: evita el envío si falta algún campo requerido
+    // y muestra el aviso de campos obligatorios.
+    const form = document.getElementById('producto-form');
+    const aviso = document.querySelector('.required-note');
+
+    form.addEventListener('submit', function (e) {
+        if (!form.checkValidity()) {
+            e.preventDefault();
+            aviso.style.borderColor = 'var(--danger)';
+            aviso.style.background = '#FBEAE7';
+            aviso.style.color = 'var(--danger-dark)';
+            form.reportValidity();
+        }
+    });
+</script>
+
+</body>
+</html>
